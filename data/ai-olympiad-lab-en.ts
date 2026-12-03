@@ -33,9 +33,6 @@ export const sectionIds = {
 
 export const programsSectionTitle = "The learning pathway";
 
-export const programsFreeLessonNote =
-  "The first live lesson of each program level is free. Scheduling and details are shared after you join the waitlist.";
-
 export const liveInstructionHoursPerWeek = 2.5;
 
 export function formatLiveInstruction(durationWeeks: number, liveHours: number): string {
@@ -198,7 +195,7 @@ export const programs: ProgramDefinition[] = [
 export type TeachingPillarIcon = "math" | "code" | "practical" | "competition";
 
 export const teachingPhilosophy = {
-  headline: "Understand the mathematics. Implement the algorithms. Build real AI.",
+  headline: "About AI Olympiad Lab",
   introTitle: "What is AI Olympiad Lab?",
   intro:
     "AI Olympiad Lab International is a rigorous, live online Machine Learning and Artificial Intelligence program for ambitious high school students worldwide. Develop a deep understanding of mathematical foundations, implement real machine learning algorithms, and solve competition-level AI problems in small, highly interactive classes.",
@@ -243,8 +240,7 @@ export const learningExperience = {
 
 export const studentAchievements = {
   headline: "Experience and results",
-  intro:
-    "Students coached for the AI Olympiad through Cluj's Center of Excellence reached national stages in 2025 and 2026 and international stages in 2026, earning multiple medals.",
+  intro: "Students coached by Manu Dragomir:",
   abbreviationsHeading: "Competition abbreviations",
   abbreviations: [
     {

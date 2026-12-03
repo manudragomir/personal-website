@@ -36,7 +36,7 @@ function ExperienceDetailCard({
   return (
     <div className="space-y-4">
       {text ? <p className="text-sm text-muted">{text}</p> : null}
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 md:grid-cols-3">
         {students.map((student) => (
           <article key={student.label} className="rounded-xl border border-white/10 bg-card p-3">
             {student.href ? (
@@ -113,8 +113,8 @@ export default function AiOlympiadPage() {
     <>
       <section className="space-y-4 text-center">
         <div className="mx-auto max-w-2xl space-y-2">
-          <h1 className="text-4xl font-semibold tracking-tight text-foreground">{hero.title}</h1>
-          <p className="text-lg text-foreground">{hero.subtitle}</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{hero.title}</h1>
+          <p className="text-base text-foreground sm:text-lg">{hero.subtitle}</p>
         </div>
         <ApplyButton />
         <HeroFacts />

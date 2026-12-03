@@ -55,13 +55,13 @@ function PillarIcon({ name }: { name: TeachingPillarIcon }) {
 export default function TeachingPhilosophySection() {
   return (
     <Section id={sectionIds.philosophy} title={teachingPhilosophy.headline}>
-      <div className="grid grid-cols-2 gap-4">
-        <article className="col-span-2 rounded-xl border border-white/10 bg-card p-5 text-center">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+        <article className="rounded-xl border border-white/10 bg-card p-4 text-center sm:col-span-2 sm:p-5">
           <h3 className="text-base font-medium text-foreground">{teachingPhilosophy.introTitle}</h3>
-          <p className="mx-auto mt-2 max-w-3xl text-justify text-sm text-muted">{teachingPhilosophy.intro}</p>
+          <p className="mx-auto mt-2 max-w-3xl text-left text-sm text-muted sm:text-justify">{teachingPhilosophy.intro}</p>
         </article>
         {teachingPhilosophy.pillars.map((pillar) => (
-          <article key={pillar.title} className="rounded-xl border border-white/10 bg-card p-5">
+          <article key={pillar.title} className="rounded-xl border border-white/10 bg-card p-4 sm:p-5">
             <div className="flex gap-3">
               <PillarIcon name={pillar.icon} />
               <div>

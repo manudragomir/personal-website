@@ -5,7 +5,7 @@ export default function SocialScholarshipSection() {
   return (
     <Section id={sectionIds.scholarships} title="Scholarships">
       <div className="space-y-3">
-      <details className="group rounded-xl border border-white/10 bg-card p-5">
+      <details className="group rounded-xl border border-white/10 bg-card p-4 sm:p-5">
         <summary className="cursor-pointer marker:content-none [&::-webkit-details-marker]:hidden">
           <span className="flex items-start justify-between gap-4">
             <span>
@@ -37,7 +37,7 @@ export default function SocialScholarshipSection() {
         </div>
       </details>
 
-      <details className="group rounded-xl border border-white/10 bg-card p-5">
+      <details className="group rounded-xl border border-white/10 bg-card p-4 sm:p-5">
         <summary className="cursor-pointer marker:content-none [&::-webkit-details-marker]:hidden">
           <span className="flex items-start justify-between gap-4">
             <span>

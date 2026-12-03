@@ -22,14 +22,14 @@ export default function ProgramCard({ program, applyHref }: ProgramCardProps) {
   return (
     <article
       id={`program-level-${program.level}`}
-      className="scroll-mt-32 rounded-xl border border-white/10 bg-card p-6"
+      className="scroll-mt-24 rounded-xl border border-white/10 bg-card p-4 sm:scroll-mt-32 sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <p className="text-xs font-medium uppercase tracking-widest text-muted">
             {program.step} · {program.difficulty}
           </p>
-          <h3 className="text-xl font-medium text-foreground">{program.title}</h3>
+          <h3 className="text-lg font-medium text-foreground sm:text-xl">{program.title}</h3>
         </div>
         <span className="rounded-full border border-teal-400/35 bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">
           Waitlist open
@@ -45,7 +45,7 @@ export default function ProgramCard({ program, applyHref }: ProgramCardProps) {
         </div>
         <div>
           <dt className="text-xs uppercase tracking-wide text-muted">Live instruction</dt>
-          <dd className="text-foreground">
+          <dd className="break-words text-foreground">
             {formatLiveInstruction(program.durationWeeks, program.liveHours)}
           </dd>
         </div>
@@ -94,11 +94,11 @@ export default function ProgramCard({ program, applyHref }: ProgramCardProps) {
         </ol>
       </details>
 
-      <div className="mt-6 flex flex-wrap gap-3">
+      <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
         <a
           href={applyHref}
           {...linkProps}
-          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-black transition hover:opacity-90"
+          className="rounded-md bg-accent px-4 py-2.5 text-center text-sm font-medium text-black transition hover:opacity-90 sm:py-2"
         >
           Join waitlist — Level {program.level}
         </a>
@@ -107,7 +107,7 @@ export default function ProgramCard({ program, applyHref }: ProgramCardProps) {
             href={program.publicPdf.href}
             target="_blank"
             rel="noreferrer noopener"
-            className="rounded-md border border-white/15 px-4 py-2 text-sm text-foreground transition hover:border-white/30"
+            className="rounded-md border border-white/15 px-4 py-2.5 text-center text-sm text-foreground transition hover:border-white/30 sm:py-2"
           >
             {program.publicPdf.label}
           </a>

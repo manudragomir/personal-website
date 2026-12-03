@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   description: "Personal portfolio."
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1
+};
+
 type RootLayoutProps = {
   children: ReactNode;
 };
@@ -18,7 +23,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
     <html lang="en">
       <body>
         <Navbar />
-        <main className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-6 py-12">{children}</main>
+        <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-8 sm:gap-16 sm:px-6 sm:py-12">
+          {children}
+        </main>
         <Analytics />
       </body>
     </html>

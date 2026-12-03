@@ -17,7 +17,6 @@ import {
   internationalApplicationFormUrl,
   learningExperience,
   programs,
-  programsFreeLessonNote,
   programsSectionTitle,
   sectionIds,
   studentAchievements,
@@ -89,7 +88,7 @@ function ApplyButton({ className = "", children }: { className?: string; childre
       href={applyHref}
       target="_blank"
       rel="noreferrer noopener"
-      className={`inline-block rounded-md bg-accent px-4 py-2 text-sm font-medium text-black transition hover:opacity-90 ${className}`}
+      className={`inline-block rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-black transition hover:opacity-90 sm:py-2 ${className}`}
     >
       {children}
     </a>
@@ -106,18 +105,18 @@ export default function InternationalAiOlympiadLabPage() {
 
       <section
         id="top"
-        className="relative scroll-mt-32 overflow-hidden rounded-2xl border border-white/10 bg-card px-6 py-12 text-center md:px-10"
+        className="relative scroll-mt-24 overflow-hidden rounded-2xl border border-white/10 bg-card px-4 py-8 text-center sm:scroll-mt-32 sm:px-6 sm:py-12 md:px-10"
       >
         <HeroTechVisual />
         <div className="relative z-[1] mx-auto max-w-3xl space-y-4">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">AI Olympiad Lab International</p>
-          <h1 className="text-4xl font-semibold tracking-tight text-foreground md:text-5xl">{hero.title}</h1>
-          <p className="text-lg text-foreground/90">{hero.subtitle}</p>
-          <div className="flex flex-wrap justify-center gap-3 pt-2">
-            <ApplyButton>Join the international waitlist</ApplyButton>
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl md:text-5xl">{hero.title}</h1>
+          <p className="text-base text-foreground/90 sm:text-lg">{hero.subtitle}</p>
+          <div className="flex flex-col items-stretch gap-2 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
+            <ApplyButton className="w-full text-center sm:w-auto">Join the international waitlist</ApplyButton>
             <a
               href={`#${sectionIds.programs}`}
-              className="inline-block rounded-md border border-white/15 px-4 py-2 text-sm font-medium text-foreground transition hover:border-white/30"
+              className="inline-block rounded-md border border-white/15 px-4 py-2.5 text-center text-sm font-medium text-foreground transition hover:border-white/30 sm:py-2"
             >
               Explore the Curriculum
             </a>
@@ -181,21 +180,7 @@ export default function InternationalAiOlympiadLabPage() {
       </Section>
 
       <Section id={sectionIds.programs} title={programsSectionTitle}>
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          {programs.map((program, index) => (
-            <span key={program.level} className="flex items-center gap-2">
-              {index > 0 ? <span aria-hidden className="text-muted">→</span> : null}
-              <a
-                href={`#program-level-${program.level}`}
-                className="rounded border border-white/10 px-2 py-1 text-muted transition hover:border-white/25 hover:text-foreground"
-              >
-                {program.step} — {program.shortTitle}
-              </a>
-            </span>
-          ))}
-        </div>
-        <p className="mt-4 text-sm text-muted">{programsFreeLessonNote}</p>
-        <div className="mt-8 space-y-6">
+        <div className="space-y-6">
           {programs.map((program) => (
             <ProgramCard key={program.level} program={program} applyHref={applyHref} />
           ))}
@@ -223,9 +208,9 @@ export default function InternationalAiOlympiadLabPage() {
               key={item.question}
               className="group rounded-xl border border-white/10 bg-card p-5"
             >
-              <summary className="cursor-pointer text-sm font-medium text-foreground marker:content-none [&::-webkit-details-marker]:hidden">
-                <span className="flex items-center justify-between gap-4">
-                  {item.question}
+              <summary className="cursor-pointer text-left text-sm font-medium text-foreground marker:content-none [&::-webkit-details-marker]:hidden">
+                <span className="flex items-start justify-between gap-3 sm:items-center sm:gap-4">
+                  <span className="min-w-0 flex-1 text-pretty">{item.question}</span>
                   <span className="text-muted transition group-open:rotate-45">+</span>
                 </span>
               </summary>
@@ -235,16 +220,16 @@ export default function InternationalAiOlympiadLabPage() {
         </div>
       </Section>
 
-      <section className="rounded-2xl border border-white/10 bg-card px-6 py-10 text-center md:px-10">
-        <h2 className="text-2xl font-semibold tracking-tight text-foreground">{finalCta.headline}</h2>
+      <section className="rounded-2xl border border-white/10 bg-card px-4 py-8 text-center sm:px-6 sm:py-10 md:px-10">
+        <h2 className="text-pretty text-xl font-semibold tracking-tight text-foreground sm:text-2xl">{finalCta.headline}</h2>
         <p className="mx-auto mt-3 max-w-2xl text-sm text-muted">{finalCta.body}</p>
         <ul className="mx-auto mt-4 max-w-2xl space-y-1 text-sm text-muted">
           {finalCta.notes.map((note) => (
             <li key={note}>{note}</li>
           ))}
         </ul>
-        <div className="mt-6 flex justify-center">
-          <ApplyButton>Join the international waitlist</ApplyButton>
+        <div className="mt-6 flex justify-center px-2 sm:px-0">
+          <ApplyButton className="w-full max-w-sm sm:w-auto">Join the international waitlist</ApplyButton>
         </div>
       </section>
     </>

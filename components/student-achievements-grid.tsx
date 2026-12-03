@@ -6,9 +6,9 @@ type StudentAchievementsGridProps = {
 
 export default function StudentAchievementsGrid({ students }: StudentAchievementsGridProps) {
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+    <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 md:grid-cols-3">
       {students.map((student) => (
-        <article key={student.label} className="rounded-xl border border-white/10 bg-card p-3">
+        <article key={student.label} className="rounded-xl border border-white/10 bg-card p-3 sm:p-4">
           {student.href ? (
             <a
               href={student.href}

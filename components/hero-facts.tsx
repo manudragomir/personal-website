@@ -15,7 +15,8 @@ const toneClasses = {
   violet: "border-violet-400/35 bg-violet-400/10 text-violet-300"
 } as const;
 
-const badgeClass = "rounded-lg border px-3 py-1.5 text-xs font-medium tracking-wide";
+const badgeClass =
+  "max-w-[calc(100vw-2.5rem)] rounded-lg border px-2.5 py-1.5 text-[0.7rem] font-medium leading-snug tracking-wide sm:max-w-none sm:px-3 sm:text-xs";
 
 type HeroFactsProps = {
   facts?: HeroFact[];
@@ -23,7 +24,7 @@ type HeroFactsProps = {
 
 export default function HeroFacts({ facts = roHeroFacts }: HeroFactsProps) {
   return (
-    <div className="flex flex-wrap justify-center gap-2">
+    <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
       {facts.map((fact) => {
         const className = `${badgeClass} ${toneClasses[fact.tone]}`;
 
