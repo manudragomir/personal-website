@@ -8,7 +8,7 @@ export default function HomePage() {
     <>
       <section className="grid items-center gap-6 md:grid-cols-[1fr_220px]">
         <div className="space-y-4">
-          <h1 className="text-4xl font-semibold tracking-tight text-foreground">{profile.name}</h1>
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{profile.name}</h1>
           <p className="max-w-2xl text-base text-muted">{profile.intro}</p>
           <ul className="flex flex-wrap gap-4 text-sm">
             {socialLinks.map((link) => (

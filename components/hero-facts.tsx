@@ -1,4 +1,10 @@
-import { heroFacts } from "@/data/ai-olympiad-lab";
+import { heroFacts as roHeroFacts } from "@/data/ai-olympiad-lab";
+
+export type HeroFact = {
+  label: string;
+  tone: "sky" | "emerald" | "amber" | "rose" | "teal" | "violet";
+  href?: string;
+};
 
 const toneClasses = {
   sky: "border-sky-400/35 bg-sky-400/10 text-sky-300",
@@ -9,12 +15,17 @@ const toneClasses = {
   violet: "border-violet-400/35 bg-violet-400/10 text-violet-300"
 } as const;
 
-const badgeClass = "rounded-lg border px-3 py-1.5 text-xs font-medium tracking-wide";
+const badgeClass =
+  "max-w-[calc(100vw-2.5rem)] rounded-lg border px-2.5 py-1.5 text-[0.7rem] font-medium leading-snug tracking-wide sm:max-w-none sm:px-3 sm:text-xs";
 
-export default function HeroFacts() {
+type HeroFactsProps = {
+  facts?: HeroFact[];
+};
+
+export default function HeroFacts({ facts = roHeroFacts }: HeroFactsProps) {
   return (
-    <div className="flex flex-wrap justify-center gap-2">
-      {heroFacts.map((fact) => {
+    <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+      {facts.map((fact) => {
         const className = `${badgeClass} ${toneClasses[fact.tone]}`;
 
         return fact.href ? (
