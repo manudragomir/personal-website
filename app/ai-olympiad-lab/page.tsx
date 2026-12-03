@@ -14,6 +14,7 @@ import {
   topics,
   type OverviewPoint
 } from "@/data/ai-olympiad-lab";
+import { labMetadataRo } from "@/lib/lab-metadata";
 
 const experienceTitle = "Experiență și rezultate";
 
@@ -74,16 +75,20 @@ function ExperienceResults({
   return <ExperienceDetailCard text={text} points={(points ?? []).filter(isGroupedPoint)} />;
 }
 
+const roMeta = labMetadataRo();
+
 export const metadata: Metadata = {
   title: "AI Olympiad Lab",
   description:
     "Introducere în AI pentru liceeni și pregătire practică pentru Olimpiada Națională de Inteligență Artificială. Cluj-Napoca, septembrie 2026 – mai 2027.",
+  alternates: roMeta.alternates,
   openGraph: {
     title: "AI Olympiad Lab",
     description:
       "Introducere în AI pentru liceeni și pregătire practică pentru Olimpiada Națională de Inteligență Artificială. Cluj-Napoca, septembrie 2026 – mai 2027.",
     url: "https://manudragomir.ai/ai-olympiad-lab",
     locale: "ro_RO",
+    alternateLocale: roMeta.openGraph?.alternateLocale,
     type: "website"
   }
 };
