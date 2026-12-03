@@ -155,10 +155,13 @@ export default function InternationalAiOlympiadLabPage() {
           <p className="text-xs font-medium uppercase tracking-wide text-muted">
             {studentAchievements.abbreviationsHeading}
           </p>
-          <dl className="mt-3 space-y-2 text-sm">
+          <dl className="mt-3 divide-y divide-white/10 text-sm">
             {studentAchievements.abbreviations.map((item) => (
-              <div key={item.code} className="flex flex-wrap gap-x-2 gap-y-0.5">
-                <dt className="font-medium">
+              <div
+                key={item.code}
+                className="grid grid-cols-[4.25rem_1fr] items-start gap-x-4 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[5rem_1fr]"
+              >
+                <dt className="font-medium tabular-nums">
                   {item.href ? (
                     <a
                       href={item.href}
@@ -172,7 +175,7 @@ export default function InternationalAiOlympiadLabPage() {
                     <span className="text-accent">{item.code}</span>
                   )}
                 </dt>
-                <dd className="text-muted">— {item.name}</dd>
+                <dd className="m-0 text-pretty leading-snug text-muted">{item.name}</dd>
               </div>
             ))}
           </dl>
